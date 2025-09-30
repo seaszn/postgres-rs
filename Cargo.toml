@@ -1,0 +1,61 @@
+[package]
+name = "postgres-rs"
+resolver = "2"
+version = "0.1.0"
+edition = "2021"
+authors = ["Seaszn"]
+
+[dependencies]
+# Core async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.26.2", features = ["connect", "rustls", "rustls-tls-webpki-roots"] }
+tungstenite = { version = "0.26.2", default-features = false, features = ["rustls", "rustls-tls-webpki-roots"] }
+axum-server = { version = "0.7", features = ["tls-rustls"] }
+futures-util = "0.3.31"
+async-trait = "0.1.83"
+rayon = "1.10.0"
+
+# CLI and config
+clap = { version = "4.5.21", features = ["derive", "env"] }
+# config-file = { version = "0.2.3", features = ["yaml"] }
+# dotenvy = "0.15.7"
+
+# Logging and tracing
+tracing-loki = "0.2.6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+thiserror = "2.0.3"
+bytes = "1.9.0"
+lombok = "0.4.0"
+itertools = "0.14.0"
+lazy_static = "1.5.0"
+rand = "0.8.5"
+Inflector = "0.11.4"
+
+# HTTP client for potential REST API calls
+hyper = { version = "1.5.1", features = ["full"] }
+jsonwebtoken = "9.3.1"
+prometheus = "0.14.0"
+
+# Web framework (for potential health check endpoint)
+
+deadpool-postgres = { version = "0.14.0", features = ["rt_tokio_1", "serde"] }
+tokio-postgres = { version = "0.7.12", features = [
+    "with-chrono-0_4",
+    "with-serde_json-1",
+    "with-eui48-1",
+] }
+postgres-types = { version = "0.2.8", features = ["derive", "eui48-1"] }
+postgres = { version = "0.19.9", features = [
+    "with-serde_json-1",
+    "with-uuid-1",
+] }
+postgres-from-row = "0.5.2"
+
+# Serialization
+serde = { version = "1.0.215", features = ["derive"] }
+serde_json = "1.0.133"
+serde_repr = "0.1.19"
+env_logger = "0.11.6"
